@@ -16,6 +16,7 @@ A lightweight C++ [ViceHook](https://github.com/0x000NULL/vicehook) plugin for *
 - **Animated Rear-Seat Entry & Seated Sleep:**
   - Enters the nearest free rear seat with the real door-opening animation (`TASK_ENTER_VEHICLE`).
   - Plays a seated fall-asleep animation for both Jason and Lucia (`ambient@scenarios@sit@chair@fallasleep`) before fading, and smoothly sits back upright upon waking.
+- **Phone-Aware:** No rear-seat prompt while the phone is out, so `A` and `B` stay with the phone.
 - **GTA VI-Styled Sleep Dialog:**
   - Bottom-right rounded clock pill showing the live in-game time.
   - Native GTA VI context prompts (`hudPromptFor`) + matching `ALARM` switcher with automatic Gamepad D-Pad / Keyboard Arrow keycap icons.

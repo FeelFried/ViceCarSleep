@@ -101,6 +101,8 @@ private:
     std::atomic<bool> m_pendingPauseHide{false};
     std::atomic<bool> m_lastInputWasGamepad{false};
     uint64_t m_pauseOverlayHideUntilMs = 0;
+    uint64_t m_phoneAwayAtMs = 0;
+    bool m_phoneOut = false;
 };
 
 }  // namespace carsleep

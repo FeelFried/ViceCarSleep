@@ -11,6 +11,7 @@ namespace {
 
 constexpr int kSleepOptionCount = 4;
 constexpr uint64_t kLanguagePollIntervalMs = 1000;
+constexpr uint64_t kAfterPhoneMs = 500;      // The press that put the phone away is not for the car
 
 constexpr CarSleepMod::SleepOption kSleepOptions[kSleepOptionCount] = {
     {0, 7},   // Morning (07:00)
@@ -261,6 +262,20 @@ void CarSleepMod::TickIdleOrPrompt(Ped playerPed, uint64_t now) {
     }
 
     if (!m_bridge.IsPlayerEligibleOnFoot(playerPed)) {
+        m_currentTarget.reset();
+        TransitionTo(SleepState::Idle);
+        return;
+    }
+
+    // With the phone in hand A opens an app and B leaves it. Taken for the rear door, A sent the player into the car and B
+    // cleared his tasks, which put the phone away under the game's phone script; the script then took it out again.
+    const bool phoneOut = m_bridge.IsPhoneOut(playerPed);
+    if (phoneOut != m_phoneOut) {
+        m_phoneOut = phoneOut;
+        Logger::Instance().Info(phoneOut ? "Phone out: no rear-seat prompt." : "Phone put away.");
+    }
+    if (phoneOut) m_phoneAwayAtMs = now + kAfterPhoneMs;
+    if (now < m_phoneAwayAtMs) {
         m_currentTarget.reset();
         TransitionTo(SleepState::Idle);
         return;

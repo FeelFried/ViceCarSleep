@@ -42,6 +42,10 @@ constexpr uint64_t kNativeClearFacialIdleOverride = 0xE114E7D08D9DA933ull;
 constexpr uint64_t kNativeSetPedSweat = 0xA69C82E0D84FBFA0ull;
 constexpr uint64_t kNativeIsGameplayCamRendering = 0xB7CB1BED799F158Eull;
 constexpr uint64_t kNativeIsLoadingScreenActive = 0x6F9A64F38E2B40A7ull;
+constexpr uint64_t kNativeIsPedRunningPhoneTask = 0x7D0DA88AD501AD08ull;
+constexpr uint64_t kNativeGetPhoneModelForPed = 0xC9C4698B309482AEull;
+constexpr uint64_t kNativeGetEntityInRightHand = 0x562E4C2A72A20A2Full;
+constexpr uint64_t kNativeGetEntityInLeftHand = 0xECDA45FE2912BC38ull;
 constexpr uint64_t kNativeIsPedMale = 0x8B7745B99260A055ull;
 constexpr uint64_t kNativeRequestAnimDict = 0xCDE06B4B579D5D52ull;
 constexpr uint64_t kNativeHasAnimDictLoaded = 0xFF64BF35D8009017ull;
@@ -415,6 +419,10 @@ void GameBridge::ProbeNativeSupport() {
     m_hasIsGameplayCamRendering = nativeExists(kNativeIsGameplayCamRendering) != FALSE;
     m_hasIsLoadingScreenActive = nativeExists(kNativeIsLoadingScreenActive) != FALSE;
     m_hasIsPedMale = nativeExists(kNativeIsPedMale) != FALSE;
+    m_hasPhoneTask = nativeExists(kNativeIsPedRunningPhoneTask) != FALSE;
+    m_hasPhoneInHand = nativeExists(kNativeGetPhoneModelForPed) != FALSE &&
+                       nativeExists(kNativeGetEntityInRightHand) != FALSE &&
+                       nativeExists(kNativeGetEntityInLeftHand) != FALSE;
     m_hasAnimDictNatives = nativeExists(kNativeRequestAnimDict) != FALSE && nativeExists(kNativeHasAnimDictLoaded) != FALSE;
     m_hasPlayScriptedAnim = nativeExists(kNativePlayEntityScriptedAnim) != FALSE;
     m_hasStopAnimTask = nativeExists(kNativeStopAnimTask) != FALSE;
@@ -463,6 +471,21 @@ bool GameBridge::IsPlayerEligibleOnFoot(Ped ped) const {
     if (PED::IS_PED_SWIMMING(ped)) return false;
     if (ENTITY::IS_ENTITY_IN_WATER(ped)) return false;
     return true;
+}
+
+bool GameBridge::IsPhoneOut(Ped ped) const {
+    if (m_hasPhoneTask && PED::IS_PED_RUNNING_MOBILE_PHONE_TASK(ped, FALSE) != FALSE) return true;
+    if (!m_hasPhoneInHand) return false;
+    const auto model = static_cast<uint32_t>(vh::invoke<uint64_t>(kNativeGetPhoneModelForPed, ped));
+    if (model == 0) return false;
+    for (const uint64_t hand : {kNativeGetEntityInRightHand, kNativeGetEntityInLeftHand}) {
+        const Entity held = vh::invoke<Entity>(hand, ped);
+        if (held.valid() && ENTITY::DOES_ENTITY_EXIST(held) &&
+            static_cast<uint32_t>(ENTITY::GET_ENTITY_MODEL(held)) == model) {
+            return true;
+        }
+    }
+    return false;
 }
 
 bool GameBridge::IsPedInAnyVehicle(Ped ped) const {

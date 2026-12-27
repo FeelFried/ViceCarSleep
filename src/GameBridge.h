@@ -68,6 +68,8 @@ public:
     Ped GetPlayerPed() const;
     bool IsPlayerAlive(Ped ped) const;
     bool IsPlayerEligibleOnFoot(Ped ped) const;
+    // The phone is in the player's hand: A and B belong to it.
+    bool IsPhoneOut(Ped ped) const;
     bool IsPedInAnyVehicle(Ped ped) const;
     bool IsPedSittingInVehicle(Ped ped, Vehicle veh) const;
     bool IsPedGettingIntoVehicle(Ped ped) const;
@@ -189,6 +191,8 @@ private:
     bool m_hasIsGameplayCamRendering = false;
     bool m_hasIsLoadingScreenActive = false;
     bool m_hasIsPedMale = false;
+    bool m_hasPhoneTask = false;
+    bool m_hasPhoneInHand = false;
     bool m_hasAnimDictNatives = false;
     bool m_hasPlayScriptedAnim = false;
     bool m_hasStopAnimTask = false;
