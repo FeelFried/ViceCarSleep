@@ -2,6 +2,7 @@
 #include "Logger.h"
 
 #include <windows.h>
+#include "main.h"
 
 #include <cstdio>
 
@@ -296,6 +297,7 @@ void CarSleepMod::TickIdleOrPrompt(Ped playerPed, uint64_t now) {
     }
 
     const LocalizedStrings& loc = Strings();
+    PromptSight::Init(getGameBase());
     TransitionTo(SleepState::PromptVisible);
     m_bridge.ShowRestPrompt(loc.restPromptNative, loc.restPromptOverlay);
 

@@ -20,6 +20,7 @@ A lightweight C++ [ViceHook](https://github.com/0x000NULL/vicehook) plugin for *
 - **GTA VI-Styled Sleep Dialog:**
   - Bottom-right rounded clock pill showing the live in-game time.
   - Native GTA VI context prompts (`hudPromptFor`) + matching `ALARM` switcher with automatic Gamepad D-Pad / Keyboard Arrow keycap icons.
+  - Draws a row itself when another prompt of the game takes its button (next to a petrol pump, for one).
   - Smart default wake-up target based on current time of day (**Morning 07:00**, **Noon 12:00**, **Evening 19:00**, **Night 00:00**).
   - Automatically hides when opening the Pause Menu, Settings, or Map, and closes cleanly right after waking up.
 - **Time Skip & Recovery:** Advances the in-game clock to the chosen time of day and restores health, stamina, and focus.

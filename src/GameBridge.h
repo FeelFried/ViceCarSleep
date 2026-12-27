@@ -1,5 +1,7 @@
 #pragma once
 
+#include "PromptSight.h"
+
 #include <cstdint>
 #include <optional>
 #include <string>
@@ -162,6 +164,7 @@ private:
         Vehicle lastVehA,
         Vehicle lastVehB,
         VehicleCandidate& out) const;
+    void WatchPrompt(const char* which, int handle, HiddenFor& sight);
     void DrawOverlayPrompt(const char* text) const;
 
     // Dynamically resolved ViceHook exports.
@@ -233,11 +236,17 @@ private:
     std::string m_activeSleepConfirmLabel;
     std::string m_activeSleepBackLabel;
     bool m_sleepDialogNativeFailed = false;
+    HiddenFor m_sleepConfirmSight;
+    HiddenFor m_sleepBackSight;
 
     // Procedural anti-aliased UI textures (zero external assets).
     int m_texClockPill = -1;
     int m_texDpadUpDown = -1;
     int m_texArrowsUpDown = -1;
+    int m_texButtonA = -1;
+    int m_texButtonB = -1;
+    int m_texKeyConfirm = -1;
+    int m_texKeyBack = -1;
 
     // Active seated sleep animation state.
     uint32_t m_activeSleepAnimDict = 0;

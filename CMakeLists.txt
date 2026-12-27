@@ -18,6 +18,10 @@ add_library(CarSleep SHARED
     src/Logger.cpp
     src/Localization.h
     src/Localization.cpp
+    src/ButtonIcons.h
+    src/ButtonIcons.cpp
+    src/PromptSight.h
+    src/PromptSight.cpp
     src/GameBridge.h
     src/GameBridge.cpp
     src/CarSleepMod.h
@@ -38,6 +42,7 @@ target_include_directories(CarSleep PRIVATE
 
 target_link_libraries(CarSleep PRIVATE
     "${VICEHOOK_SDK}/lib/ViceHook.lib"
+    gdi32
 )
 
 target_compile_definitions(CarSleep PRIVATE
