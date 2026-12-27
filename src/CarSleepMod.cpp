@@ -197,6 +197,7 @@ void CarSleepMod::TransitionTo(SleepState nextState) {
         m_sleepAnimStoppedForWake = false;
         m_sleepEffectsApplied = false;
     } else if (nextState == SleepState::Idle) {
+        m_restRecord.Relax();
         m_bridge.StopSeatedSleepAnim(m_bridge.GetPlayerPed());
         m_activeVehicle = Vehicle{};
         m_activeVehicleModelKey = 0;
@@ -249,6 +250,7 @@ void CarSleepMod::OpenSleepDialogForCurrentClock() {
     // Preload the seated fall-asleep animation while the player selects the wake-up time.
     m_bridge.PreloadSeatedSleepAnim(m_bridge.GetPlayerPed());
     PadGate::Forget();         // Presses from before the dialog are not choices.
+    m_restRecord.Prepare();    // The last-sleep record is looked for while the player chooses.
 
     Logger::Instance().Info(
         "Opened sleep dialog at %02d:%02d -> default option '%s' (%02d:00)",
@@ -475,6 +477,7 @@ void CarSleepMod::TickSleeping(Ped playerPed, uint64_t /*now*/) {
             const GameClock before = m_bridge.GetGameClock();
             m_bridge.AdvanceClockToHour(opt.targetHour, 0);
             m_bridge.RestoreRestedState(playerPed);
+            m_restRecord.Slept(GetTickCount64());
             const GameClock after = m_bridge.GetGameClock();
 
             Logger::Instance().Info(
@@ -539,6 +542,7 @@ void CarSleepMod::Tick() {
     if (PadGate::TakeAnyPress()) {
         m_lastInputWasGamepad.store(true, std::memory_order_release);
     }
+    m_restRecord.Tick(now, m_bridge.GetPlayedLead(), m_bridge.IsPlayerAlive(playerPed));
 
     switch (m_state) {
         case SleepState::Idle:

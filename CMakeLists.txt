@@ -40,6 +40,8 @@ add_library(CarSleep SHARED
     src/PadGate.cpp
     src/PromptSight.h
     src/PromptSight.cpp
+    src/RestRecord.h
+    src/RestRecord.cpp
     src/GameBridge.h
     src/GameBridge.cpp
     src/CarSleepMod.h

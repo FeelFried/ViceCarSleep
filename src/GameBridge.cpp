@@ -720,6 +720,15 @@ void GameBridge::AdvanceClockToHour(int targetHour, int targetMinute) const {
     }
 }
 
+int GameBridge::GetPlayedLead() const {
+    if (STREAMING::IS_PLAYER_SWITCH_IN_PROGRESS() != FALSE) return -1;
+    switch (static_cast<uint32_t>(PLAYER::VI_GET_PLAYER_CHARACTER_HASH(PLAYER::GET_PLAYER_INDEX()))) {
+        case 0x072B3FF4u: return 0;
+        case 0xD058819Fu: return 1;
+        default: return -1;
+    }
+}
+
 void GameBridge::RestoreRestedState(Ped ped) const {
     if (!IsPlayerAlive(ped)) return;
 

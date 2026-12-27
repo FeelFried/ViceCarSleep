@@ -6,6 +6,7 @@
 
 #include "GameBridge.h"
 #include "Localization.h"
+#include "RestRecord.h"
 
 namespace carsleep {
 
@@ -72,6 +73,7 @@ private:
     static const char* StateName(SleepState state);
 
     GameBridge m_bridge;
+    RestRecord m_restRecord;
     ModConfig m_config{};
     SleepState m_state = SleepState::Idle;
 

@@ -99,6 +99,8 @@ public:
     uint32_t GetGameLanguageHash() const;
     GameClock GetGameClock() const;
     void AdvanceClockToHour(int targetHour, int targetMinute = 0) const;
+    // 0 = Jason, 1 = Lucia, -1 = neither, or the two are being switched.
+    int GetPlayedLead() const;
     void RestoreRestedState(Ped ped) const;
 
     // ---- Input, Visibility & Pad info ----
