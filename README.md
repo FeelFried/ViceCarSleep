@@ -59,7 +59,7 @@ A lightweight C++ [ViceHook](https://github.com/0x000NULL/vicehook) plugin for *
 - **Visual Studio 2022** or **Visual Studio 2022 Build Tools** (Desktop development with C++ workload, MSVC x64)
 - **CMake 3.21+** (included with Visual Studio 2022)
 
-The required ViceHook SDK headers and import library are already included in `sdk/`, so no separate SDK download is needed.
+The required ViceHook SDK headers and import library are already included in `sdk/`, so no separate SDK download is needed. CMake downloads [MinHook](https://github.com/TsudaKageyu/minhook) 1.3.4 (needs Git) and links it in.
 
 ### Build Steps (Visual Studio 2022 Generator)
 
